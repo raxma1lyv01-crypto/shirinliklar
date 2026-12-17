@@ -3,126 +3,163 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QAND &amp; KREM — Artisan Shirinliklar Do'koni</title>
+  <title>QAND &amp; KREM — Artisan Shirinliklar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      /* 3 ta jiddiy va sokin rang */
-      --bg-dark: #181513;       /* Chuqur espresso */
-      --bg-light: #F6F3EE;      /* Iliq krem/sut */
-      --accent: #B38A58;        /* Sokin oltin-karamel */
+      /* 3 ta jiddiy dark-premium rang */
+      --bg: #0F1012;          /* Chuqur antrasit-qora */
+      --surface: #181A1F;     /* Grafit karta va sidebar */
+      --accent: #D4A373;      /* Issiq oltin-karamel */
 
-      --surface: #FFFFFF;
-      --text-main: #181513;
-      --text-muted: #6E655E;
-      --border: #E5DDD2;
-      --sidebar-w: 270px;
+      --surface-hover: #21242B;
+      --text: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border: rgba(255, 255, 255, 0.08);
+      --danger: #EF4444;
+      --success: #10B981;
+      --sidebar-w: 265px;
       --radius: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-light);
-      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
     }
 
-    /* ========== CHAP TOMONDAGI SIDEBAR (HEADER) ========== */
+    /* ========== SIDEBAR (CHAP HEADER) ========== */
     .sidebar {
       width: var(--sidebar-w);
-      background-color: var(--bg-dark);
-      color: var(--bg-light);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
       min-height: 100vh;
       position: fixed;
       top: 0; left: 0;
       display: flex;
       flex-direction: column;
-      padding: 28px 20px;
+      padding: 26px 18px;
       z-index: 100;
       transition: transform 0.3s ease;
     }
-
     .brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
       font-weight: 700;
-      letter-spacing: 0.5px;
       color: var(--accent);
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(246, 243, 238, 0.12);
-      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
     }
-    .brand span { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(246, 243, 238, 0.6); margin-top: 4px; }
+    .brand span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
 
-    .nav-menu { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .nav-menu { display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .nav-btn {
       background: transparent;
       border: none;
-      color: rgba(246, 243, 238, 0.78);
+      color: var(--text-muted);
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
       text-align: left;
-      padding: 13px 16px;
+      padding: 12px 14px;
       border-radius: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 12px;
-      transition: all 0.2s ease;
+      justify-content: space-between;
+      transition: 0.2s;
     }
-    .nav-btn:hover { background: rgba(179, 138, 88, 0.14); color: #fff; }
-    .nav-btn.active { background: var(--accent); color: var(--bg-dark); font-weight: 600; }
+    .nav-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-btn.active { background: rgba(212, 163, 115, 0.14); color: var(--accent); font-weight: 600; }
+    .badge {
+      background: var(--accent);
+      color: #0F1012;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
 
-    .sidebar-footer {
-      border-top: 1px solid rgba(246, 243, 238, 0.12);
-      padding-top: 18px;
-      margin-top: 18px;
-    }
-    .user-box {
-      font-size: 13px;
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-    .user-box strong { color: #fff; display: block; }
-    .user-box small { color: var(--accent); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; }
+    .sidebar-footer { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; }
+    .user-box { margin-bottom: 12px; }
+    .user-box strong { display: block; font-size: 14px; color: var(--text); }
+    .user-box small { font-size: 11px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; }
 
-    /* Mobil menyu tugmasi */
+    /* Mobil Header */
     .mobile-header {
       display: none;
       position: fixed;
       top: 0; left: 0; right: 0;
-      height: 64px;
-      background: var(--bg-dark);
-      color: var(--bg-light);
+      height: 62px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       align-items: center;
       justify-content: space-between;
-      padding: 0 20px;
+      padding: 0 18px;
       z-index: 90;
     }
-    .mobile-brand { font-family: 'Playfair Display', serif; color: var(--accent); font-size: 20px; font-weight: 700; }
-    .burger-btn { background: none; border: 1px solid var(--accent); color: var(--accent); padding: 6px 12px; border-radius: 8px; font-size: 18px; cursor: pointer; }
-    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 95; }
+    .mobile-brand { font-family: 'Cormorant Garamond', serif; color: var(--accent); font-size: 22px; font-weight: 700; }
+    .burger-btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 6px 11px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 95; }
 
-    /* ========== ASOSIY KONTENT ========== */
+    /* ========== ASOSIY MAYDON ========== */
     .main {
       margin-left: var(--sidebar-w);
       flex: 1;
-      padding: 40px 44px;
+      padding: 36px 40px;
       max-width: 1400px;
       width: 100%;
     }
-
     .page-section { display: none; }
     .page-section.active { display: block; }
 
-    .page-header { margin-bottom: 32px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
-    .page-header h1 { font-family: 'Playfair Display', serif; font-size: 34px; color: var(--bg-dark); }
-    .page-header p { color: var(--text-muted); margin-top: 6px; font-size: 15px; }
+    .page-header { margin-bottom: 26px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .page-header h1 { font-family: 'Cormorant Garamond', serif; font-size: 38px; line-height: 1.1; }
+    .page-header p { color: var(--text-muted); margin-top: 6px; font-size: 14px; }
+
+    /* Qidiruv va Filtrlar */
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+    .search-input, .select-input, .form-control {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus, .select-input:focus, .form-control:focus { border-color: var(--accent); }
+    .search-input { flex: 1; min-width: 220px; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .filter-chip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-chip.active, .filter-chip:hover { background: var(--accent); color: #0F1012; border-color: var(--accent); font-weight: 600; }
 
     /* Tugmalar */
     .btn {
@@ -130,44 +167,24 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       border: none;
-      transition: all 0.2s ease;
+      transition: 0.2s;
     }
-    .btn-primary { background: var(--bg-dark); color: var(--bg-light); }
-    .btn-primary:hover { background: var(--accent); color: var(--bg-dark); }
-    .btn-accent { background: var(--accent); color: var(--bg-dark); }
+    .btn-accent { background: var(--accent); color: #0F1012; }
     .btn-accent:hover { opacity: 0.9; }
-    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-main); }
-    .btn-outline:hover { border-color: var(--bg-dark); }
-    .btn-danger { background: transparent; border: 1.5px solid #C0392B; color: #C0392B; padding: 7px 12px; font-size: 13px; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger { background: rgba(239, 68, 68, 0.12); color: var(--danger); border: 1px solid rgba(239,68,68,0.25); }
     .btn-full { width: 100%; }
 
-    /* Kategoriya filtrlari */
-    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-    .filter-chip {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .filter-chip.active { background: var(--bg-dark); color: var(--bg-light); border-color: var(--bg-dark); }
-
-    /* Shirinliklar grid */
-    .sweets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 24px;
-    }
+    /* Shirinliklar Grid */
+    .sweets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 22px; }
     .sweet-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -175,64 +192,70 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .sweet-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(24,21,19,0.08); }
-    .sweet-img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      background: #E8E1D7;
+    .sweet-card:hover { transform: translateY(-4px); border-color: rgba(212, 163, 115, 0.45); }
+    .sweet-img { width: 100%; height: 210px; object-fit: cover; background: #22242A; }
+    .fav-btn {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(15, 16, 18, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
     }
+    .fav-btn.active { color: var(--accent); border-color: var(--accent); }
     .sweet-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-    .sweet-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-    .sweet-title { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 6px; }
+    .sweet-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--accent); font-weight: 600; margin-bottom: 5px; }
+    .sweet-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 6px; }
     .sweet-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; flex: 1; margin-bottom: 14px; }
-    .sweet-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
-    .sweet-price { font-size: 17px; font-weight: 700; color: var(--bg-dark); }
+    .sweet-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .sweet-price { font-size: 17px; font-weight: 700; color: var(--text); }
     .sweet-weight { font-size: 12px; color: var(--text-muted); }
 
-    /* Kartalar / Formalar */
-    .panel-card {
+    /* Panellar va Formalar */
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; max-width: 720px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .form-control { width: 100%; background: var(--bg); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* Savat */
+    .cart-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+    .cart-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      max-width: 680px;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
     }
-    .form-group { margin-bottom: 18px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; color: var(--bg-dark); }
-    .form-control {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      font-family: inherit;
-      font-size: 14px;
-      background: var(--bg-light);
-      color: var(--text-main);
-    }
-    .form-control:focus { outline: none; border-color: var(--accent); background: #fff; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-weight: 700; }
 
-    /* Alert xabar */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--bg-dark);
-      color: var(--bg-light);
-      padding: 14px 20px;
-      border-radius: 10px;
-      border-left: 4px solid var(--accent);
-      font-size: 14px;
-      z-index: 200;
-      display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    /* Buyurtma kartasi */
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
     }
+    .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .status-pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(212,163,115,0.16); color: var(--accent); text-transform: uppercase; }
 
-    /* Admin ro'yxati */
-    .admin-list { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; max-width: 680px; }
+    /* Admin Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
     .admin-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -242,42 +265,64 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      margin-bottom: 10px;
     }
-    .admin-item-info { display: flex; align-items: center; gap: 14px; }
-    .admin-item img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; }
+    .admin-item img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
 
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 900px) {
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 13px 20px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      z-index: 200;
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .cart-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 850px) {
       .mobile-header { display: flex; }
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
       .overlay.show { display: block; }
-      .main { margin-left: 0; padding: 88px 20px 40px; }
+      .main { margin-left: 0; padding: 84px 16px 40px; }
       .form-row { grid-template-columns: 1fr; }
-      .page-header h1 { font-size: 28px; }
+      .page-header h1 { font-size: 32px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Mobil yuqori panel -->
+  <!-- Mobil Header -->
   <div class="mobile-header">
     <div class="mobile-brand">QAND &amp; KREM</div>
     <button class="burger-btn" onclick="toggleMenu()">☰</button>
   </div>
   <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
-  <!-- Chap tomondagi asosiy panel (Sidebar / Header) -->
+  <!-- Chap Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       QAND &amp; KREM
-      <span>Artisan Shirinliklar</span>
+      <span>Artisan Confectionery</span>
     </div>
 
     <nav class="nav-menu">
-      <button class="nav-btn active" data-page="catalog" onclick="showPage('catalog', this)">🍰 Katalog</button>
-      <button class="nav-btn" data-page="auth" id="nav-auth" onclick="showPage('auth', this)">🔐 Kirish / Profil</button>
-      <button class="nav-btn" data-page="admin" id="nav-admin" style="display:none;" onclick="showPage('admin', this)">⚙️ Admin Panel</button>
+      <button class="nav-btn active" data-page="catalog" onclick="showPage('catalog', this)"><span>🍰 Katalog</span></button>
+      <button class="nav-btn" data-page="cart" onclick="showPage('cart', this)"><span>🛒 Savat</span><span class="badge" id="cart-badge">0</span></button>
+      <button class="nav-btn" data-page="favorites" onclick="showPage('favorites', this)"><span>❤️ Sevimlilar</span><span class="badge" id="fav-badge">0</span></button>
+      <button class="nav-btn" data-page="orders" id="nav-orders" style="display:none;" onclick="showPage('orders', this)"><span>📦 Buyurtmalarim</span></button>
+      <button class="nav-btn" data-page="auth" onclick="showPage('auth', this)"><span>👤 Kirish / Profil</span></button>
+      <button class="nav-btn" data-page="admin" id="nav-admin" style="display:none;" onclick="showPage('admin', this)"><span>⚙️ Admin Panel</span></button>
     </nav>
 
     <div class="sidebar-footer">
@@ -285,138 +330,204 @@
         <strong>Mehmon</strong>
         <small>Kirish qilinmagan</small>
       </div>
-      <button class="btn btn-outline btn-full" id="logout-btn" style="display:none; color:#F6F3EE; border-color:rgba(246,243,238,0.25);" onclick="logout()">Chiqish</button>
+      <button class="btn btn-outline btn-full" id="logout-btn" style="display:none;" onclick="logout()">Chiqish</button>
     </div>
   </aside>
 
-  <!-- Asosiy kontent -->
+  <!-- Asosiy qism -->
   <main class="main">
 
-    <!-- 1. KATALOG SAHIFASI -->
+    <!-- 1. KATALOG -->
     <section id="page-catalog" class="page-section active">
       <div class="page-header">
         <div>
           <h1>Shirinliklar Katalogi</h1>
-          <p>Har kuni yangi tayyorlangan tabiiy va nafis shirinliklar</p>
+          <p>Saralangan mahsulotlar — savatga qo'shing va tezkor buyurtma bering</p>
         </div>
       </div>
 
-      <div class="filters" id="category-filters">
-        <button class="filter-chip active" onclick="filterCategory('Barchasi', this)">Barchasi</button>
-        <button class="filter-chip" onclick="filterCategory('Tortlar', this)">Tortlar</button>
-        <button class="filter-chip" onclick="filterCategory('Pirojniylar', this)">Pirojniylar</button>
-        <button class="filter-chip" onclick="filterCategory('Makaronlar', this)">Makaronlar</button>
-        <button class="filter-chip" onclick="filterCategory('Desertlar', this)">Desertlar</button>
+      <div class="toolbar">
+        <input type="text" id="search-input" class="search-input" placeholder="Shirinlik nomini qidiring..." oninput="applyFilters()" />
+        <select id="sort-select" class="select-input" onchange="applyFilters()">
+          <option value="new">Yangi qo'shilganlar</option>
+          <option value="price_asc">Avval arzonlari</option>
+          <option value="price_desc">Avval qimmatlari</option>
+        </select>
+      </div>
+
+      <div class="filters">
+        <button class="filter-chip active" onclick="setCategory('Barchasi', this)">Barchasi</button>
+        <button class="filter-chip" onclick="setCategory('Tortlar', this)">Tortlar</button>
+        <button class="filter-chip" onclick="setCategory('Pirojniylar', this)">Pirojniylar</button>
+        <button class="filter-chip" onclick="setCategory('Makaronlar', this)">Makaronlar</button>
+        <button class="filter-chip" onclick="setCategory('Desertlar', this)">Desertlar</button>
       </div>
 
       <div class="sweets-grid" id="sweets-grid">
-        <p style="color: var(--text-muted);">Yuklanmoqda...</p>
+        <p style="color:var(--text-muted);">Yuklanmoqda...</p>
       </div>
     </section>
 
-    <!-- 2. KIRISH VA PROFIL (Google Login + Parol o'rnatish) -->
+    <!-- 2. SAVAT VA BUYURTMA BERISH -->
+    <section id="page-cart" class="page-section">
+      <div class="page-header">
+        <div>
+          <h1>Savat va Buyurtma</h1>
+          <p>Tanlangan shirinliklarni tasdiqlang va yetkazib berish ma'lumotlarini kiriting</p>
+        </div>
+      </div>
+
+      <div class="cart-layout">
+        <div id="cart-items-box"></div>
+
+        <div class="panel-card">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-size:26px; margin-bottom:16px;">Buyurtmani rasmiylashtirish</h3>
+          <div style="display:flex; justify-content:space-between; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:17px;">
+            <span>Jami summa:</span>
+            <strong id="cart-total" style="color:var(--accent);">0 so'm</strong>
+          </div>
+          <form onsubmit="submitOrder(event)">
+            <div class="form-group">
+              <label>Ismingiz *</label>
+              <input type="text" id="ord-name" class="form-control" required placeholder="Ism familiya" />
+            </div>
+            <div class="form-group">
+              <label>Telefon raqamingiz *</label>
+              <input type="tel" id="ord-phone" class="form-control" required placeholder="+998 90 123 45 67" />
+            </div>
+            <div class="form-group">
+              <label>Yetkazib berish manzili *</label>
+              <textarea id="ord-address" class="form-control" rows="2" required placeholder="Shahar, ko'cha, uy raqami..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent btn-full" id="order-submit-btn">Buyurtmani tasdiqlash</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEVIMLILAR -->
+    <section id="page-favorites" class="page-section">
+      <div class="page-header">
+        <div>
+          <h1>Sevimli Shirinliklar</h1>
+          <p>Keyinroq buyurtma berish uchun saqlab qo'yganlaringiz</p>
+        </div>
+      </div>
+      <div class="sweets-grid" id="fav-grid"></div>
+    </section>
+
+    <!-- 4. BUYURTMALARIM -->
+    <section id="page-orders" class="page-section">
+      <div class="page-header">
+        <div>
+          <h1>Mening Buyurtmalarim</h1>
+          <p>Oldingi va faol buyurtmalaringiz holati</p>
+        </div>
+      </div>
+      <div id="my-orders-list" style="max-width:760px;"></div>
+    </section>
+
+    <!-- 5. KIRISH / PROFIL -->
     <section id="page-auth" class="page-section">
       <div class="page-header">
         <div>
           <h1>Shaxsiy Kabinet</h1>
-          <p>Google orqali bir bosishda akkaunt oching va o'z parolingizni o'rnating</p>
+          <p>Google orqali bir bosishda akkaunt oching va parolingizni o'rnating</p>
         </div>
       </div>
 
-      <!-- Kirmagan foydalanuvchi uchun -->
       <div class="panel-card" id="login-box">
-        <h3 style="font-family:'Playfair Display',serif; margin-bottom:10px;">Tizimga kirish</h3>
-        <p style="font-size:14px; color:var(--text-muted); margin-bottom:22px;">Google orqali kirganingizda akkauntingiz avtomatik yaratiladi. Shundan so'ng o'zingiz uchun doimiy parol qo'yishingiz mumkin.</p>
-        
-        <button class="btn btn-accent btn-full" onclick="signInWithGoogle()" style="margin-bottom:22px;">
+        <button class="btn btn-accent btn-full" onclick="signInWithGoogle()" style="margin-bottom:20px;">
           G &nbsp; Google orqali kirish
         </button>
-
-        <div style="text-align:center; color:var(--text-muted); font-size:12px; margin-bottom:18px;">YOKI EMAIL VA PAROL BILAN</div>
-
+        <div style="text-align:center; color:var(--text-muted); font-size:12px; margin-bottom:16px;">YOKI EMAIL VA PAROL BILAN</div>
         <form onsubmit="signInWithEmail(event)">
           <div class="form-group">
-            <label>Email manzil</label>
-            <input type="email" id="login-email" class="form-control" required placeholder="email@example.com" />
+            <label>Email</label>
+            <input type="email" id="login-email" class="form-control" required placeholder="email@gmail.com" />
           </div>
           <div class="form-group">
             <label>Parol</label>
-            <input type="password" id="login-password" class="form-control" required placeholder="Parolingizni kiriting" />
+            <input type="password" id="login-password" class="form-control" required placeholder="Parolingiz" />
           </div>
-          <button type="submit" class="btn btn-primary btn-full">Kirish</button>
+          <button type="submit" class="btn btn-outline btn-full">Kirish</button>
         </form>
       </div>
 
-      <!-- Kirgan foydalanuvchi uchun: Parol qo'yish -->
       <div class="panel-card" id="profile-box" style="display:none;">
-        <h3 style="font-family:'Playfair Display',serif; margin-bottom:6px;">Xush kelibsiz, <span id="prof-name"></span></h3>
-        <p style="font-size:13px; color:var(--text-muted); margin-bottom:22px;" id="prof-email"></p>
-
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:28px; margin-bottom:4px;" id="prof-name"></h3>
+        <p style="color:var(--text-muted); font-size:13px; margin-bottom:22px;" id="prof-email"></p>
         <form onsubmit="setUserPassword(event)">
           <div class="form-group">
-            <label>O'zingiz uchun parol qo'ying yoki yangilang</label>
+            <label>Parol o'rnatish yoki yangilash</label>
             <input type="password" id="new-password" class="form-control" minlength="6" required placeholder="Kamida 6 ta belgi" />
           </div>
-          <button type="submit" class="btn btn-primary">Parolni saqlash</button>
+          <button type="submit" class="btn btn-accent">Parolni saqlash</button>
         </form>
       </div>
     </section>
 
-    <!-- 3. ADMIN PANEL -->
+    <!-- 6. ADMIN PANEL -->
     <section id="page-admin" class="page-section">
       <div class="page-header">
         <div>
           <h1>Admin Panel</h1>
-          <p>Yangi shirinlik qo'shish va mavjudlarini boshqarish</p>
+          <p>Shirinliklar va kelgan buyurtmalarni boshqarish</p>
         </div>
       </div>
 
-      <div class="panel-card">
-        <h3 style="font-family:'Playfair Display',serif; margin-bottom:20px;">Yangi shirinlik joylashtirish</h3>
-        <form id="sweet-form" onsubmit="addSweet(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label>Shirinlik nomi *</label>
-              <input type="text" id="sw-name" class="form-control" required placeholder="Masalan: Napoleon Classic" />
-            </div>
-            <div class="form-group">
-              <label>Kategoriya</label>
-              <select id="sw-cat" class="form-control">
-                <option value="Tortlar">Tortlar</option>
-                <option value="Pirojniylar">Pirojniylar</option>
-                <option value="Makaronlar">Makaronlar</option>
-                <option value="Desertlar">Desertlar</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label>Narxi (so'm) *</label>
-              <input type="number" id="sw-price" class="form-control" required placeholder="120000" />
-            </div>
-            <div class="form-group">
-              <label>Og'irligi / O'lchami</label>
-              <input type="text" id="sw-weight" class="form-control" placeholder="Masalan: 1 kg yoki 6 dona" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>Qisqa tavsif</label>
-            <textarea id="sw-desc" class="form-control" rows="3" placeholder="Tarkibi va ta'mi haqida..."></textarea>
-          </div>
-
-          <div class="form-group">
-            <label>Shirinlik rasmi (fayl yuklang yoki havola kiriting)</label>
-            <input type="file" id="sw-file" class="form-control" accept="image/*" style="margin-bottom:8px;" />
-            <input type="url" id="sw-url" class="form-control" placeholder="Yoki rasm havolasi (https://...)" />
-          </div>
-
-          <button type="submit" class="btn btn-accent btn-full" id="save-sweet-btn">Saytga joylashtirish</button>
-        </form>
+      <div class="tabs">
+        <button class="filter-chip active" onclick="switchAdminTab('products', this)">Shirinliklar</button>
+        <button class="filter-chip" onclick="switchAdminTab('orders', this)">Kelgan buyurtmalar</button>
       </div>
 
-      <div class="admin-list" id="admin-list"></div>
+      <div id="admin-tab-products">
+        <div class="panel-card" style="margin-bottom:24px;">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-size:24px; margin-bottom:18px;">Yangi shirinlik qo'shish</h3>
+          <form id="sweet-form" onsubmit="addSweet(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Shirinlik nomi *</label>
+                <input type="text" id="sw-name" class="form-control" required placeholder="Napoleon Classic" />
+              </div>
+              <div class="form-group">
+                <label>Kategoriya</label>
+                <select id="sw-cat" class="form-control">
+                  <option value="Tortlar">Tortlar</option>
+                  <option value="Pirojniylar">Pirojniylar</option>
+                  <option value="Makaronlar">Makaronlar</option>
+                  <option value="Desertlar">Desertlar</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Narxi (so'm) *</label>
+                <input type="number" id="sw-price" class="form-control" required placeholder="120000" />
+              </div>
+              <div class="form-group">
+                <label>Og'irligi / O'lchami</label>
+                <input type="text" id="sw-weight" class="form-control" placeholder="1 kg" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tavsif</label>
+              <textarea id="sw-desc" class="form-control" rows="2" placeholder="Tarkibi va ta'mi..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Rasm (fayl yoki havola)</label>
+              <input type="file" id="sw-file" class="form-control" accept="image/*" style="margin-bottom:8px;" />
+              <input type="url" id="sw-url" class="form-control" placeholder="https://..." />
+            </div>
+            <button type="submit" class="btn btn-accent btn-full" id="save-sweet-btn">Saytga joylashtirish</button>
+          </form>
+        </div>
+        <div id="admin-list" style="max-width:720px;"></div>
+      </div>
+
+      <div id="admin-tab-orders" style="display:none; max-width:760px;">
+        <div id="admin-orders-list"></div>
+      </div>
     </section>
 
   </main>
@@ -424,85 +535,87 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ====== SUPABASE ULANISHI (O'Z KALITLARINGIZNI QO'YING) ======
+    // ====== SUPABASE KALITLARI ======
     const SUPABASE_URL = 'https://sccqmplhhzyvrtfadyyw.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNjY3FtcGxoaHp5dnJ0ZmFkeXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Mzc3MDgsImV4cCI6MjExMzExMzcwOH0.8M5z7PxOa2HtdIze4XCy5AjVzkj18FO4AYO06LLWq2I';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let allSweets = [];
+    let currentCat = 'Barchasi';
     let currentUser = null;
     let currentProfile = null;
+    let cart = JSON.parse(localStorage.getItem('qk_cart') || '[]');
+    let favs = JSON.parse(localStorage.getItem('qk_favs') || '[]');
 
-    // Xabar chiqarish
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 3500);
+      setTimeout(() => t.style.display = 'none', 3200);
     }
 
-    // Mobil menyu
     function toggleMenu() {
       document.getElementById('sidebar').classList.toggle('open');
       document.getElementById('overlay').classList.toggle('show');
     }
 
-    // Sahifalarni almashtirish
-    function showPage(pageId, btn) {
+    function showPage(id, btn) {
       document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-      document.getElementById('page-' + pageId).classList.add('active');
+      document.getElementById('page-' + id).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      if (window.innerWidth <= 900) toggleMenu();
+      if (id === 'cart') renderCart();
+      if (id === 'favorites') renderFavorites();
+      if (id === 'orders') loadMyOrders();
+      if (window.innerWidth <= 850) toggleMenu();
     }
 
-    // ====== AUTHENTICATION ======
+    function switchAdminTab(tab, btn) {
+      btn.parentElement.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('admin-tab-products').style.display = tab === 'products' ? 'block' : 'none';
+      document.getElementById('admin-tab-orders').style.display = tab === 'orders' ? 'block' : 'none';
+      if (tab === 'orders') loadAdminOrders();
+    }
+
+    // ====== AUTH ======
     async function checkSession() {
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (session?.user) {
         currentUser = session.user;
-        await loadProfile();
+        const { data } = await supabaseClient.from('profiles').select('*').eq('id', currentUser.id).single();
+        currentProfile = data;
       } else {
         currentUser = null;
         currentProfile = null;
-        updateAuthUI();
       }
-    }
-
-    async function loadProfile() {
-      const { data } = await supabaseClient
-        .from('profiles')
-        .select('*')
-        .eq('id', currentUser.id)
-        .single();
-      currentProfile = data;
       updateAuthUI();
     }
 
     function updateAuthUI() {
+      const isAdmin = currentProfile && (currentProfile.role || '').trim().toLowerCase() === 'admin';
       const sideUser = document.getElementById('sidebar-user');
       const logoutBtn = document.getElementById('logout-btn');
       const adminNav = document.getElementById('nav-admin');
+      const ordersNav = document.getElementById('nav-orders');
       const loginBox = document.getElementById('login-box');
       const profBox = document.getElementById('profile-box');
 
       if (currentUser && currentProfile) {
-        sideUser.innerHTML = `<strong>${currentProfile.full_name}</strong><small>${currentProfile.role === 'admin' ? 'Administrator' : 'Foydalanuvchi'}</small>`;
+        sideUser.innerHTML = `<strong>${currentProfile.full_name}</strong><small>${isAdmin ? 'Administrator' : 'Foydalanuvchi'}</small>`;
         logoutBtn.style.display = 'block';
+        ordersNav.style.display = 'flex';
+        adminNav.style.display = isAdmin ? 'flex' : 'none';
         loginBox.style.display = 'none';
         profBox.style.display = 'block';
         document.getElementById('prof-name').textContent = currentProfile.full_name;
         document.getElementById('prof-email').textContent = currentProfile.email;
-
-        if (currentProfile.role === 'admin') {
-          adminNav.style.display = 'flex';
-          renderAdminList();
-        } else {
-          adminNav.style.display = 'none';
-        }
+        document.getElementById('ord-name').value = currentProfile.full_name || '';
+        if (isAdmin) renderAdminList();
       } else {
         sideUser.innerHTML = `<strong>Mehmon</strong><small>Kirish qilinmagan</small>`;
         logoutBtn.style.display = 'none';
+        ordersNav.style.display = 'none';
         adminNav.style.display = 'none';
         loginBox.style.display = 'block';
         profBox.style.display = 'none';
@@ -510,31 +623,28 @@
     }
 
     async function signInWithGoogle() {
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: window.location.origin }
-      });
+      const { error } = await supabaseClient.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } });
       if (error) showToast('Xato: ' + error.message);
     }
 
     async function signInWithEmail(e) {
       e.preventDefault();
-      const email = document.getElementById('login-email').value;
-      const password = document.getElementById('login-password').value;
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: document.getElementById('login-email').value,
+        password: document.getElementById('login-password').value
+      });
       if (error) return showToast('Email yoki parol noto‘g‘ri!');
-      showToast('Muvaffaqiyatli kirdingiz!');
+      showToast('Xush kelibsiz!');
       await checkSession();
     }
 
     async function setUserPassword(e) {
       e.preventDefault();
-      const newPassword = document.getElementById('new-password').value;
-      const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
-      if (error) return showToast('Parol saqlashda xato: ' + error.message);
+      const { error } = await supabaseClient.auth.updateUser({ password: document.getElementById('new-password').value });
+      if (error) return showToast('Xato: ' + error.message);
       await supabaseClient.from('profiles').update({ password_set: true }).eq('id', currentUser.id);
       document.getElementById('new-password').value = '';
-      showToast('Parolingiz muvaffaqiyatli o‘rnatildi!');
+      showToast('Parol saqlandi!');
     }
 
     async function logout() {
@@ -544,104 +654,217 @@
       showPage('catalog', document.querySelector('[data-page="catalog"]'));
     }
 
-    // ====== SHIRINLIKLARNI YUKLASH VA KO'RSATISH ======
+    // ====== SHIRINLIKLAR ======
     async function loadSweets() {
-      const { data, error } = await supabaseClient
-        .from('sweets')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        document.getElementById('sweets-grid').innerHTML = `<p>Ma'lumotlarni yuklashda xato. Supabase kalitlarini tekshiring.</p>`;
-        return;
-      }
+      const { data, error } = await supabaseClient.from('sweets').select('*').order('created_at', { ascending: false });
+      if (error) return;
       allSweets = data || [];
-      renderSweets(allSweets);
-      if (currentProfile?.role === 'admin') renderAdminList();
+      applyFilters();
+      renderAdminList();
+      updateBadges();
     }
 
-    function renderSweets(list) {
-      const grid = document.getElementById('sweets-grid');
+    function setCategory(cat, btn) {
+      currentCat = cat;
+      btn.parentElement.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const sort = document.getElementById('sort-select').value;
+      let list = allSweets.filter(s =>
+        (currentCat === 'Barchasi' || s.category === currentCat) &&
+        (s.name.toLowerCase().includes(q) || (s.description || '').toLowerCase().includes(q))
+      );
+      if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+      renderSweetsGrid(list, 'sweets-grid');
+    }
+
+    function renderSweetsGrid(list, targetId) {
+      const grid = document.getElementById(targetId);
       if (!list.length) {
-        grid.innerHTML = `<p style="color:var(--text-muted);">Hozircha shirinliklar qo'shilmagan.</p>`;
+        grid.innerHTML = `<p style="color:var(--text-muted);">Hozircha shirinliklar topilmadi.</p>`;
         return;
       }
-      grid.innerHTML = list.map(s => `
+      grid.innerHTML = list.map(s => {
+        const isFav = favs.includes(s.id);
+        return `
         <div class="sweet-card">
-          <img class="sweet-img" src="${s.image_url || 'https://placehold.co/600x400/E5DDD2/181513?text=Qand+%26+Krem'}" alt="${s.name}" />
+          <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${s.id}')" title="Sevimlilarga">${isFav ? '♥' : '♡'}</button>
+          <img class="sweet-img" src="${s.image_url || 'https://placehold.co/600x400/181A1F/D4A373?text=Qand+%26+Krem'}" alt="${s.name}" />
           <div class="sweet-body">
             <div class="sweet-cat">${s.category || 'Shirinlik'}</div>
             <h3 class="sweet-title">${s.name}</h3>
             <p class="sweet-desc">${s.description || ''}</p>
-            <div class="sweet-footer">
+            <div class="sweet-meta">
               <div class="sweet-price">${Number(s.price).toLocaleString('uz-UZ')} so'm</div>
               <div class="sweet-weight">${s.weight || ''}</div>
             </div>
+            <button class="btn btn-accent btn-full" onclick="addToCart('${s.id}')">+ Savatga qo'shish</button>
           </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ====== SAVAT VA SEVIMLILAR ======
+    function updateBadges() {
+      document.getElementById('cart-badge').textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('fav-badge').textContent = favs.length;
+    }
+
+    function toggleFav(id) {
+      if (favs.includes(id)) favs = favs.filter(x => x !== id);
+      else favs.push(id);
+      localStorage.setItem('qk_favs', JSON.stringify(favs));
+      updateBadges();
+      applyFilters();
+      renderFavorites();
+    }
+
+    function renderFavorites() {
+      renderSweetsGrid(allSweets.filter(s => favs.includes(s.id)), 'fav-grid');
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      else cart.push({ id, qty: 1 });
+      localStorage.setItem('qk_cart', JSON.stringify(cart));
+      updateBadges();
+      showToast('Savatga qo‘shildi!');
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      localStorage.setItem('qk_cart', JSON.stringify(cart));
+      updateBadges();
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cart-items-box');
+      if (!cart.length) {
+        box.innerHTML = `<div class="panel-card"><p style="color:var(--text-muted);">Savatingiz bo‘sh. Katalogdan shirinlik tanlang.</p></div>`;
+        document.getElementById('cart-total').textContent = "0 so'm";
+        return;
+      }
+      let total = 0;
+      box.innerHTML = cart.map(ci => {
+        const s = allSweets.find(x => x.id === ci.id);
+        if (!s) return '';
+        total += s.price * ci.qty;
+        return `
+        <div class="cart-item">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="${s.image_url || 'https://placehold.co/100x100/181A1F/D4A373?text=Q'}" alt="" />
+            <div>
+              <strong>${s.name}</strong>
+              <div style="font-size:13px; color:var(--accent);">${Number(s.price).toLocaleString('uz-UZ')} so'm</div>
+            </div>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty('${s.id}', -1)">−</button>
+            <span>${ci.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${s.id}', 1)">+</button>
+          </div>
+        </div>`;
+      }).join('');
+      document.getElementById('cart-total').textContent = `${total.toLocaleString('uz-UZ')} so'm`;
+    }
+
+    // ====== BUYURTMA YUBORISH ======
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (!cart.length) return showToast('Avval savatga shirinlik qo‘shing!');
+      const btn = document.getElementById('order-submit-btn');
+      btn.disabled = true;
+
+      let total = 0;
+      const items = cart.map(ci => {
+        const s = allSweets.find(x => x.id === ci.id);
+        total += (s?.price || 0) * ci.qty;
+        return { name: s?.name, price: s?.price, qty: ci.qty };
+      });
+
+      const { error } = await supabaseClient.from('orders').insert([{
+        user_id: currentUser ? currentUser.id : null,
+        customer_name: document.getElementById('ord-name').value.trim(),
+        phone: document.getElementById('ord-phone').value.trim(),
+        address: document.getElementById('ord-address').value.trim(),
+        items,
+        total_price: total
+      }]);
+
+      btn.disabled = false;
+      if (error) return showToast('Xato: ' + error.message);
+
+      cart = [];
+      localStorage.setItem('qk_cart', '[]');
+      updateBadges();
+      renderCart();
+      e.target.reset();
+      showToast('Buyurtmangiz qabul qilindi!');
+    }
+
+    async function loadMyOrders() {
+      if (!currentUser) return;
+      const { data } = await supabaseClient.from('orders').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
+      const box = document.getElementById('my-orders-list');
+      if (!data?.length) { box.innerHTML = `<p style="color:var(--text-muted);">Hali buyurtma bermagansiz.</p>`; return; }
+      box.innerHTML = data.map(o => `
+        <div class="order-card">
+          <div class="order-top">
+            <strong>${Number(o.total_price).toLocaleString('uz-UZ')} so'm</strong>
+            <span class="status-pill">${o.status}</span>
+          </div>
+          <div style="font-size:13px; color:var(--text-muted);">${o.items.map(i => `${i.name} × ${i.qty}`).join(', ')}</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">📍 ${o.address}</div>
         </div>
       `).join('');
     }
 
-    function filterCategory(cat, btn) {
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      if (cat === 'Barchasi') renderSweets(allSweets);
-      else renderSweets(allSweets.filter(s => s.category === cat));
-    }
-
-    // ====== ADMIN: SHIRINLIK QO'SHISH VA O'CHIRISH ======
+    // ====== ADMIN ======
     async function addSweet(e) {
       e.preventDefault();
       const btn = document.getElementById('save-sweet-btn');
       btn.disabled = true;
-      btn.textContent = 'Yuklanmoqda...';
-
       let imageUrl = document.getElementById('sw-url').value.trim();
       const fileInput = document.getElementById('sw-file');
-
       if (fileInput.files.length > 0) {
         const file = fileInput.files[0];
         const fileName = `${Date.now()}_${file.name}`;
-        const { error: uploadErr } = await supabaseClient.storage
-          .from('sweet-images')
-          .upload(fileName, file);
-
-        if (!uploadErr) {
-          const { data: pubData } = supabaseClient.storage.from('sweet-images').getPublicUrl(fileName);
-          imageUrl = pubData.publicUrl;
-        }
+        const { error: upErr } = await supabaseClient.storage.from('sweet-images').upload(fileName, file);
+        if (!upErr) imageUrl = supabaseClient.storage.from('sweet-images').getPublicUrl(fileName).data.publicUrl;
       }
-
-      const payload = {
+      const { error } = await supabaseClient.from('sweets').insert([{
         name: document.getElementById('sw-name').value.trim(),
         category: document.getElementById('sw-cat').value,
         price: Number(document.getElementById('sw-price').value),
         weight: document.getElementById('sw-weight').value.trim(),
         description: document.getElementById('sw-desc').value.trim(),
         image_url: imageUrl
-      };
-
-      const { error } = await supabaseClient.from('sweets').insert([payload]);
+      }]);
       btn.disabled = false;
-      btn.textContent = 'Saytga joylashtirish';
-
       if (error) return showToast('Xato: ' + error.message);
-
-      document.getElementById('sweet-form').reset();
-      showToast('Shirinlik muvaffaqiyatli qo‘shildi!');
-      await loadSweets();
+      e.target.reset();
+      showToast('Shirinlik qo‘shildi!');
+      loadSweets();
     }
 
     function renderAdminList() {
       const box = document.getElementById('admin-list');
+      if (!box) return;
       box.innerHTML = allSweets.map(s => `
         <div class="admin-item">
-          <div class="admin-item-info">
-            <img src="${s.image_url || 'https://placehold.co/100x100/E5DDD2/181513?text=S'}" alt="" />
-            <div>
-              <strong>${s.name}</strong>
-              <div style="font-size:13px; color:var(--text-muted);">${Number(s.price).toLocaleString('uz-UZ')} so'm • ${s.category}</div>
-            </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <img src="${s.image_url || 'https://placehold.co/100x100/181A1F/D4A373?text=Q'}" alt="" />
+            <div><strong>${s.name}</strong><div style="font-size:12px; color:var(--text-muted);">${Number(s.price).toLocaleString('uz-UZ')} so'm • ${s.category}</div></div>
           </div>
           <button class="btn btn-danger" onclick="deleteSweet('${s.id}')">O'chirish</button>
         </div>
@@ -649,17 +872,42 @@
     }
 
     async function deleteSweet(id) {
-      if (!confirm('Ushbu shirinlikni o‘chirmoqchimisiz?')) return;
-      const { error } = await supabaseClient.from('sweets').delete().eq('id', id);
-      if (error) return showToast('Xato: ' + error.message);
-      showToast('O‘chirildi!');
-      await loadSweets();
+      if (!confirm('O‘chirmoqchimisiz?')) return;
+      await supabaseClient.from('sweets').delete().eq('id', id);
+      showToast('O‘chirildi');
+      loadSweets();
     }
 
-    // Dastlabki yuklash
+    async function loadAdminOrders() {
+      const { data } = await supabaseClient.from('orders').select('*').order('created_at', { ascending: false });
+      const box = document.getElementById('admin-orders-list');
+      if (!data?.length) { box.innerHTML = `<p style="color:var(--text-muted);">Hozircha buyurtmalar yo‘q.</p>`; return; }
+      box.innerHTML = data.map(o => `
+        <div class="order-card">
+          <div class="order-top">
+            <div><strong>${o.customer_name}</strong> • ${o.phone}</div>
+            <select class="select-input" onchange="updateOrderStatus('${o.id}', this.value)">
+              <option ${o.status==='Yangi'?'selected':''}>Yangi</option>
+              <option ${o.status==='Tayyorlanmoqda'?'selected':''}>Tayyorlanmoqda</option>
+              <option ${o.status==='Yetkazildi'?'selected':''}>Yetkazildi</option>
+            </select>
+          </div>
+          <div style="font-size:13px; color:var(--accent); margin-bottom:4px;">${Number(o.total_price).toLocaleString('uz-UZ')} so'm</div>
+          <div style="font-size:13px; color:var(--text-muted);">${o.items.map(i => `${i.name} × ${i.qty}`).join(', ')}</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">📍 ${o.address}</div>
+        </div>
+      `).join('');
+    }
+
+    async function updateOrderStatus(id, status) {
+      await supabaseClient.from('orders').update({ status }).eq('id', id);
+      showToast('Holat yangilandi!');
+    }
+
     supabaseClient.auth.onAuthStateChange(() => checkSession());
     checkSession();
     loadSweets();
+    updateBadges();
   </script>
 </body>
 </html>
